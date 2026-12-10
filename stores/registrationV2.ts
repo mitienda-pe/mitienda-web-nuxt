@@ -116,6 +116,7 @@ export const useRegistrationV2Store = defineStore('registrationV2', () => {
 
       if (result.success && result.session_id) {
         sessionId.value = result.session_id as string
+        umamiTrack('registro_inicio', { pais: country.value.code })
         return { success: true }
       } else {
         console.error('[startSession] respuesta inesperada de /api/otp/start-session', result)
@@ -223,6 +224,7 @@ export const useRegistrationV2Store = defineStore('registrationV2', () => {
         } else {
           emailVerified.value = true
         }
+        umamiTrack('registro_verificado', { pais: country.value.code, canal: type })
         return { success: true }
       } else {
         error.value = (result.error as string) || 'Código incorrecto'
@@ -268,6 +270,7 @@ export const useRegistrationV2Store = defineStore('registrationV2', () => {
         codigo.value = result.cod as string
         rememberCodigo(codigo.value)
         password.value = '' // Clear password from memory after account creation
+        umamiTrack('registro_cuenta_creada', { pais: country.value.code })
         return { success: true, codigo: result.cod as string }
       } else {
         // Strip HTML tags from error message (backend may return HTML)

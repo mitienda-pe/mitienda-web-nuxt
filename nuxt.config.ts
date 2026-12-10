@@ -65,6 +65,10 @@ export default defineNuxtConfig({
       siteUrl: 'https://mitienda.pe',
       defaultCountry: 'PE',
       chatWidgetUrl: 'https://cdn.jsdelivr.net/gh/mitienda-pe/mitienda-chat-widget@v1.2.0/dist',
+      // Website "Landing MiTienda / TiendaBox" en Umami: uno solo para los tres
+      // dominios, que se separan por hostname en el reporte del superadmin.
+      umamiWebsiteId: 'dc4b2268-5f73-4ea4-91e0-5f370add85b3',
+      umamiScriptUrl: 'https://analytics.mitienda.pe/script.js',
     },
   },
 

@@ -44,6 +44,8 @@ function cancelAutoRedirect() {
 }
 
 onMounted(() => {
+  umamiTrack('registro_completado')
+
   // Google Analytics 4
   if (typeof window.gtag !== 'undefined') {
     window.gtag('event', 'sign_up', {
