@@ -86,6 +86,17 @@ export default defineNuxtConfig({
     // del footer solo se muestra en Perú; esto es solo por si queda un bookmark.
     '/punto-de-venta': { redirect: { to: 'https://pos.mitienda.pe/', statusCode: 301 } },
     '/pos': { redirect: { to: 'https://pos.mitienda.pe/', statusCode: 301 } },
+
+    // Botón "Hablar con un asesor" de las plantillas de WhatsApp (Sent): Meta
+    // no acepta enlaces wa.me en los botones, así que pasan por aquí. 302 para
+    // poder cambiar el número sin que quede en caché. Lo usan plantillas ya
+    // aprobadas: no borrar.
+    '/asesor': {
+      redirect: {
+        to: 'https://wa.me/51967797232?text=Hola%2C%20vengo%20de%20un%20aviso%20de%20MiTienda%20por%20WhatsApp',
+        statusCode: 302,
+      },
+    },
   },
 
   typescript: {
