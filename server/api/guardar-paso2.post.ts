@@ -1,3 +1,5 @@
+import { sendRegistrationToMeta } from '~/server/utils/metaCapi'
+
 const ALLOWED_CATEGORIAS = [
   'moda', 'belleza', 'hogar', 'tecnologia', 'deportes', 'alimentacion', 'servicios', 'otros',
   // Also accept labels for backwards compatibility
@@ -78,6 +80,17 @@ export default defineEventHandler(async (event) => {
 
     // Construir URL de la tienda
     const tiendaUrl = data.tienda?.url || `https://${body.subdominio}.${domain}`
+
+    // El registro termina aquí: avisarle a Meta por servidor (dedup con el pixel).
+    if ((data.error ?? 0) === 0) {
+      await sendRegistrationToMeta(event, {
+        codigo: String(body.codigo),
+        email: typeof body.email === 'string' ? body.email : undefined,
+        telefono: typeof body.telefono === 'string' ? body.telefono : undefined,
+        nombre: typeof body.nombre === 'string' ? body.nombre : undefined,
+        pais: body.pais,
+      })
+    }
 
     return {
       error: data.error ?? 0,

@@ -304,7 +304,11 @@ export const useRegistrationV2Store = defineStore('registrationV2', () => {
           subdominio: storeData.value.subdominio,
           categoria: storeData.value.categoria,
           pais: storeData.value.pais,
-          descripcion: storeData.value.descripcion
+          descripcion: storeData.value.descripcion,
+          // Solo para la Conversion API de Meta (se hashean en el servidor)
+          nombre: userData.value.nombre,
+          email: userData.value.email,
+          telefono: `${userData.value.countryCode}${userData.value.telefono}`
         },
         signal: AbortSignal.timeout(15000)
       })

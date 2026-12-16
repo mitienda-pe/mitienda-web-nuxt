@@ -56,11 +56,14 @@ onMounted(() => {
   }
 
   // Facebook Pixel
+  // Mismos event_id que manda la Conversion API (server/utils/metaCapi.ts):
+  // Meta deduplica y cuenta un solo registro.
   if (typeof window.fbq !== 'undefined') {
+    const ids = codigo.value ? metaEventIds(codigo.value) : null
     window.fbq('track', 'CompleteRegistration', {
       registration_type: 'otp_verified'
-    })
-    window.fbq('track', 'StartTrial')
+    }, ids ? { eventID: ids.completeRegistration } : undefined)
+    window.fbq('track', 'StartTrial', {}, ids ? { eventID: ids.startTrial } : undefined)
   }
 
   startCountdown()

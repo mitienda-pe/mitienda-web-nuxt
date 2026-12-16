@@ -60,6 +60,8 @@ export default defineNuxtConfig({
     apiToken: '',
     mtserviciosUrl: '',
     mtserviciosApiKey: '',
+    // Token de la Conversion API de Meta (NUXT_META_CAPI_TOKEN). Vacío = no se envía.
+    metaCapiToken: '',
     // Public (exposed to client)
     public: {
       siteUrl: 'https://mitienda.pe',
