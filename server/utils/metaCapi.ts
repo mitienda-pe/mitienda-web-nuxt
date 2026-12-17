@@ -33,13 +33,13 @@ function hasMarketingConsent(event: H3Event): boolean {
   }
 }
 
-function pixelIdForRequest(event: H3Event): string {
+function countryForRequest(event: H3Event) {
   const config = useRuntimeConfig()
   const host = (getRequestHost(event, { xForwardedHost: true }) || '').split(':')[0]
   const countryCode = DOMAIN_COUNTRY_MAP[host]
     || (config.public.defaultCountry as CountryCode)
     || DEFAULT_COUNTRY
-  return COUNTRY_CONFIGS[countryCode]?.fbPixelId || ''
+  return COUNTRY_CONFIGS[countryCode]
 }
 
 export interface RegistrationLead {
@@ -53,7 +53,8 @@ export interface RegistrationLead {
 export async function sendRegistrationToMeta(event: H3Event, lead: RegistrationLead): Promise<void> {
   try {
     const token = useRuntimeConfig().metaCapiToken as string
-    const pixelId = pixelIdForRequest(event)
+    const country = countryForRequest(event)
+    const pixelId = country?.fbPixelId || ''
     if (!token || !pixelId || !lead.codigo) return
     if (!hasMarketingConsent(event)) return
 
@@ -73,8 +74,8 @@ export async function sendRegistrationToMeta(event: H3Event, lead: RegistrationL
     if (phone) userData.ph = [sha256(phone)]
     const firstName = lead.nombre?.trim().split(/\s+/)[0]?.toLowerCase()
     if (firstName) userData.fn = [sha256(firstName)]
-    const country = lead.pais?.trim().toLowerCase()
-    if (country) userData.country = [sha256(country)]
+    const leadCountry = lead.pais?.trim().toLowerCase()
+    if (leadCountry) userData.country = [sha256(leadCountry)]
 
     const ids = metaEventIds(lead.codigo)
     const eventTime = Math.floor(Date.now() / 1000)
@@ -87,7 +88,8 @@ export async function sendRegistrationToMeta(event: H3Event, lead: RegistrationL
       body: {
         data: [
           { ...base, event_name: 'CompleteRegistration', event_id: ids.completeRegistration, custom_data: { registration_type: 'otp_verified' } },
-          { ...base, event_name: 'StartTrial', event_id: ids.startTrial },
+          // Meta exige value + currency en StartTrial; la prueba es gratis → 0.
+          { ...base, event_name: 'StartTrial', event_id: ids.startTrial, custom_data: { value: 0, currency: country.currency.code } },
         ],
       },
       timeout: 3000,

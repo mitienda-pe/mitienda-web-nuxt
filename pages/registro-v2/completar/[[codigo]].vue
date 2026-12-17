@@ -5,7 +5,7 @@ definePageMeta({
 
 const route = useRoute()
 const store = useRegistrationV2Store()
-const { country, brandName } = useCountry()
+const { country, brandName, currency } = useCountry()
 
 const codigo = computed(() => route.params.codigo as string || store.codigo)
 
@@ -63,7 +63,7 @@ onMounted(() => {
     window.fbq('track', 'CompleteRegistration', {
       registration_type: 'otp_verified'
     }, ids ? { eventID: ids.completeRegistration } : undefined)
-    window.fbq('track', 'StartTrial', {}, ids ? { eventID: ids.startTrial } : undefined)
+    window.fbq('track', 'StartTrial', { value: 0, currency: currency.value.code }, ids ? { eventID: ids.startTrial } : undefined)
   }
 
   startCountdown()
